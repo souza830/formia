@@ -224,7 +224,8 @@ cabelo como massa com planos.
 ### 5.4 Rosto
 - Construção por planos: testa, maçãs, mandíbula; linha dos olhos a
   ~50% da altura da cabeça (realista) ou 55–60% (estilizado).
-- Olhos: distância entre centros ≈ 1 largura de olho; íris parcialmente
+- Olhos: vão entre os olhos ≈ 1 largura de olho
+  (≈ 2 larguras entre centros); íris parcialmente
   coberta pela pálpebra superior; brilho na direção da luz declarada.
 - Nariz como prisma mínimo com sombra embaixo; boca com cantos em
   alturas levemente diferentes; orelha entre a linha dos olhos e a do
@@ -329,7 +330,8 @@ quatro, sem exceção silenciosa.
   nomeada.
 - Valor antes de cor: a cena precisa se ler em preto e branco. Foco
   principal com o maior contraste local; fundo nunca tem o extremo
-  mais claro nem o mais escuro da tela.
+  mais claro nem o mais escuro da tela. Exceção: a fonte de luz
+  visível (sol, janela, porta) pode ser o ponto mais claro.
 - Temperatura: luz quente pede sombra fria e vice-versa. Sombra nunca
   é preto puro nem cinza neutro — é a cor do ambiente sem a luz direta.
 - Saturação cai com a distância (§4.3) e na sombra; sobe na luz direta
@@ -364,7 +366,8 @@ quatro, sem exceção silenciosa.
 
 Preencher este esquema — em JSON, YAML ou texto estruturado — **antes**
 de gerar qualquer imagem ou código de desenho. Campo vazio = decisão
-que a IA vai chutar errado.
+que a IA vai chutar errado. Elemento que não toca o chão (nuvem,
+pássaro) declara `"suspenso": true` e dispensa `ancora_chao`.
 
 ```json
 {
@@ -483,8 +486,8 @@ tangencia, sem texto inventado, sem marca d'agua.
   duas frequências), arcos de movimento curvos, antecipação e
   assentamento em toda ação, pés ancorados enquanto o corpo se move.
 - Sincronia com voz: tempos de palavra medidos por alinhamento, não
-  estimados; evento visual dentro de ±40 ms do ataque da sílaba, nunca
-  antes; reação facial 120–250 ms depois da palavra que a provoca.
+  estimados; evento visual de 0 a 40 ms depois do ataque da sílaba,
+  nunca antes; reação facial 120–250 ms depois da palavra que a provoca.
 - Performance: cache de glifo e de camada estática, paralelizar quadros,
   reusar buffers. Precisão não pode custar 10× o tempo de render.
 
@@ -512,7 +515,8 @@ correspondente do pipeline (§1).
 - [ ] Uma luz principal; sombra projetada para o lado oposto, no
       comprimento coerente com a elevação?
 - [ ] Três valores por material; rim só na silhueta voltada à luz?
-- [ ] Cena se lê em preto e branco; fundo sem o maior contraste?
+- [ ] Cena se lê em preto e branco; fundo sem o maior contraste,
+      salvo a fonte de luz visível?
 - [ ] Véu atmosférico aplicado a tudo de cada camada, sem exceção?
 
 **Composição e acabamento**

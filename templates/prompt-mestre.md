@@ -95,4 +95,4 @@ lista de elementos com caixa, ancora e primitiva), depois desenhe:
 O manual completo, com a geometria de cada primitiva, anatomia,
 perspectiva, luz, materiais, esquema de especificação em JSON e
 catálogo de erros, está em
-`manual-precisao-geometrica-desenho-ia.md`.
+`skills/formia/references/manual-completo.md`.
