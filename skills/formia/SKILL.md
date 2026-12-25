@@ -47,9 +47,15 @@ específico; este arquivo é o núcleo operacional.
 Antes de gerar imagem ou código, preencha a especificação da cena
 (modelo em `templates/especificacao-cena.json`, validador em
 `scripts/validar_especificacao.py`). Campo vazio é decisão que você
-vai chutar errado. Mostre a especificação ao usuário quando ele pedir
-precisão, relatório ou correção; em pedido rápido, declare-a em
-silêncio e desenhe obedecendo-a.
+vai chutar errado, e o validador recusa. Exceção de propósito se
+declara no elemento, nunca se presume: `"suspenso": true` (não toca o
+chão; dispensa `ancora_chao`), `"sangra": true` (sai do quadro ou da
+margem), `"sob_texto": true` (corpo ou fundo atrás do texto, nunca
+rosto nem ação) e `"grupo": "nome"` (peças repetidas, como tijolos, que
+podem se tocar entre si).
+Mostre a especificação ao usuário quando ele pedir precisão, relatório
+ou correção; em pedido rápido, declare-a em silêncio e desenhe
+obedecendo-a.
 
 ## Regras que não se quebram
 
@@ -97,7 +103,7 @@ silêncio e desenhe obedecendo-a.
 - Pé é cunha em perspectiva com calcanhar, arco, sola e biqueira.
   Elipse só para vista de cima declarada.
 - Rosto por planos; linha dos olhos a ~50% da cabeça (realista) ou
-  55–60% (estilizado); distância entre olhos ≈ 1 largura de olho;
+  55–60% (estilizado); vão entre os olhos ≈ 1 largura de olho;
   íris coberta em parte pela pálpebra; orelha entre linha dos olhos e
   do nariz. Expressão é modular: sobrancelha + pálpebra + boca, e se
   lê primeiro na sobrancelha e na postura.
@@ -135,7 +141,8 @@ silêncio e desenhe obedecendo-a.
   constante ao redor de tudo é contorno disfarçado.
 - Paleta fechada com função por cor: dominante ~60%, secundária
   ~25%, contraste ~10%, acento ~5%. Valor antes de cor: a cena se lê
-  em preto e branco; o fundo nunca tem o maior contraste da tela.
+  em preto e branco; o fundo nunca tem o maior contraste da tela,
+  exceto a fonte de luz visível (sol, janela, porta) e seu bloom.
 - Luz quente pede sombra fria; sombra nunca é preto puro nem cinza
   neutro. Saturação cai com a distância e na sombra.
 - Material se reconhece por reflexo (fosco/brilhante), modo de dobrar
@@ -173,7 +180,8 @@ silêncio e desenhe obedecendo-a.
   atravessando a cena para o olho — use com intenção ou quebre.
 - Espaço negativo é forma. Quem olha para a direita precisa de mais
   espaço à direita. Sobreposição em cascata cria profundidade.
-- Texto tem caixa reservada onde nenhum elemento da cena entra;
+- Texto tem caixa reservada onde nenhum elemento da cena entra, salvo
+  corpo ou fundo declarado com `"sob_texto": true`;
   margem-mestra única com ajuste ótico.
 
 ## Por tipo de saída
@@ -201,7 +209,7 @@ assentamento; pés ancorados enquanto o corpo se move; mesmo
 personagem, estilo e qualidade do primeiro ao último quadro;
 piscada esconde troca de expressão; olhos movem antes da cabeça,
 cabeça antes do corpo. Sincronia com voz por tempos medidos de
-palavra: evento visual dentro de ±40 ms do ataque da sílaba, nunca
+palavra: evento visual de 0 a 40 ms depois do ataque da sílaba, nunca
 antes; reação facial 120–250 ms depois da palavra que a provoca;
 texto do tópico acende palavra a palavra com a voz, sem legenda
 separada duplicando o mesmo texto.
@@ -220,7 +228,8 @@ Rode nesta ordem; qualquer "não" volta à etapa correspondente.
       certo, 5 dedos, pé com sola, peso corporal, olhar com alvo?
 - [ ] Uma luz; sombra projetada oposta, no comprimento da elevação?
       Três valores por material; rim só onde a luz bate?
-- [ ] Cena se lê em preto e branco; fundo sem o maior contraste;
+- [ ] Cena se lê em preto e branco; fundo sem o maior contraste,
+      salvo a fonte de luz visível;
       véu aplicado a tudo de cada camada?
 - [ ] Foco nº 1 óbvio em 1 segundo? Espelho horizontal não revela
       desequilíbrio? A 360 px de largura, rosto, gesto e texto

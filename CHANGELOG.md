@@ -1,5 +1,22 @@
 # Changelog
 
+## Não lançado
+
+- Corrigida a distância entre os olhos no manual: 1 largura de olho é o
+  vão entre eles, não a distância entre centros.
+- Sincronia com voz: evento visual de 0 a 40 ms depois da sílaba. A
+  regra anterior (±40 ms, nunca antes) se contradizia.
+- Fonte de luz visível pode ser o ponto mais claro do fundo.
+- Corrigido o caminho do manual no prompt mestre.
+- `validar_especificacao.py`, mais rigoroso: recusa campo vazio, tipo
+  errado, valor fora da faixa e intenção com o texto do modelo; confere
+  caixa de texto, margens verticais, âncora horizontal, e tangência
+  pelo canto e entre camadas. Especificações antes aceitas podem falhar.
+- Exceções declaradas no elemento: `suspenso` (não toca o chão),
+  `sangra` (sai do quadro), `sob_texto` (atrás do texto) e `grupo`
+  (peças repetidas que podem se tocar entre si).
+- Exemplo de especificação preenchida, testes e GitHub Actions.
+
 ## 1.1.0 — 2026-12-25
 
 Lições de iluminação, reflexo, ângulo e perspectiva validadas

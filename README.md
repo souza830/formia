@@ -34,7 +34,8 @@ skills/formia/
   scripts/
     validar_especificacao.py    validador da especificação (só stdlib)
 templates/prompt-mestre.md      bloco pronto p/ colar em qualquer IA
-examples/                       os 3 relatórios que originaram o sistema
+examples/                       especificação preenchida e os 3
+                                relatórios que originaram o sistema
 ```
 
 ## Como usar
@@ -57,12 +58,21 @@ antes de entregar.
 
 ```bash
 python3 skills/formia/scripts/validar_especificacao.py \
-  skills/formia/templates/especificacao-cena.json
+  examples/especificacao-por-do-sol.json
 ```
 
-O validador aponta campo faltando (câmera, horizonte, luz, âncora…),
-elemento fora do canvas/margem, âncora longe da base (risco de
-flutuar) e tangência provável entre elementos da mesma camada.
+O validador recusa campo ausente, vazio, de tipo errado ou fora da
+faixa. Também avisa sobre elemento fora do canvas ou da margem, dentro
+da caixa de texto, âncora longe da base e tangência provável entre
+elementos. Exceções de propósito se declaram com `suspenso`, `sangra`,
+`sob_texto` e `grupo` (detalhes na `SKILL.md`). O modelo em
+`skills/formia/templates/` é recusado até ser preenchido.
+
+### Testes do validador
+
+```bash
+python3 -m unittest discover tests
+```
 
 ## As 10 regras de ouro
 
