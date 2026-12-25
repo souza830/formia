@@ -12,10 +12,13 @@ caixas e âncoras antes de desenhar erra pouco; quem desenha e corrige
 depois erra sempre nos mesmos lugares: mão, pé, contato com o chão,
 escala, tangência, sombra e perspectiva.
 
-Referência completa (geometria de cada primitiva, anatomia,
-perspectiva, luz, materiais, catálogo de erros):
-`references/manual-completo.md`. Leia a seção relevante antes de
-trabalhar num tema específico; este arquivo é o núcleo operacional.
+Referências: `references/manual-completo.md` (geometria de cada
+primitiva, anatomia, perspectiva, luz, materiais, catálogo de erros)
+e `references/iluminacao-reflexo-e-camera.md` (queda de luz, bloom,
+feixe volumétrico, reflexo em chão/espelho/vidro, oclusão em faixas,
+silhueta com volume, câmera em movimento — lições validadas em
+produção real). Leia a seção relevante antes de trabalhar num tema
+específico; este arquivo é o núcleo operacional.
 
 ## Pipeline obrigatório (nesta ordem, sem pular etapa)
 
@@ -138,6 +141,32 @@ silêncio e desenhe obedecendo-a.
 - Material se reconhece por reflexo (fosco/brilhante), modo de dobrar
   ou quebrar e textura em escala e direção coerentes com a forma.
 
+**Luz e reflexo na prática (validado em produção)**
+- Luz tem queda: degradê radial a partir da fonte sobre parede e
+  chão, gradiente frio oposto longe dela, núcleo branco-quente
+  dentro da abertura e bloom em um halo de alfa ≤0,40. Fonte de cor
+  uniforme lê como papel colado.
+- Feixe volumétrico em 3 camadas (larga/fraca → estreita/forte) com
+  poeira derivando dentro; piscina de luz no chão é degradê radial,
+  nunca elipse de alfa uniforme (elipse dura lê como tapete).
+- Reflexo da fonte no chão: faixas horizontais só em alfa baixo
+  (~0,20→0,02), alargando e sumindo em direção à câmera, com leve
+  tremulação. Faixa sólida vira escada desenhada.
+- Reflexo de personagem/objeto: silhueta invertida, achatada a
+  ~0,52 da altura a partir da sola, alfa ~0,24, quebrada por faixas
+  da cor do chão. Reflexo sempre mais escuro e frio que o original.
+- Espelho/vidro: brilho diagonal translúcido por cima do reflexo e
+  moldura com bevel (clara no topo, cor da luz no lado da fonte).
+- Oclusão de contato em faixas em todo encontro de planos
+  (parede/chão, teto/parede): degradê escuro de 90–120px. É o efeito
+  mais barato e mais forte de realismo em interior.
+- Silhueta escura tem três valores: base quase preta (nunca preto
+  puro), plano frio no lado oposto à luz, luz quente pousando no
+  ombro/cabeça e rim só na borda voltada à fonte.
+- Câmera nunca parada: push-in de 3–4% por cena, texto fora do zoom.
+  Ângulo do dedo apontando é mão→alvo, diferente do ângulo
+  ombro→alvo do braço; medir os dois.
+
 **Composição**
 - Um foco nº 1, um nº 2, o resto apoia. Diagonais de leitura (olhar,
   braço, caminho, sombra) guiam do foco 1 ao 2. Horizontal dura
@@ -218,3 +247,10 @@ etapa dele. Erro com nome se corrige; "ficou estranho" não.
 | Escala impossível | tamanho sem referência | medir contra humano/porta |
 | Luz de flash | brilho no centro de tudo | brilho na direção da fonte declarada |
 | Texto ilegível | elemento cruzando a caixa | caixa reservada como zona de exclusão |
+| Porta é retângulo amarelo | fonte sem núcleo nem bloom | núcleo branco-quente + halo radial |
+| Luz parece tapete | elipse de alfa uniforme | degradê radial sem borda |
+| Reflexo parece escada | faixa sólida/opaca | só alfa baixo, alargando e sumindo |
+| Personagem é buraco preto | silhueta sem valores | plano frio + luz no ombro + rim |
+| Quarto parece maquete | planos sem encontro | faixas de oclusão parede/chão/teto |
+| Feixe é triângulo de papel | polígono único | 3 camadas + poeira dentro |
+| Cena parece slide | câmera parada | push-in de 3–4% por cena |

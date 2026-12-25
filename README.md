@@ -22,8 +22,12 @@ generalizadas para qualquer desenho — os relatórios originais estão em
 ```
 skills/formia/
   SKILL.md                      núcleo operacional da skill
-  references/manual-completo.md geometria, anatomia, perspectiva,
+  references/
+    manual-completo.md          geometria, anatomia, perspectiva,
                                 luz, materiais e catálogo de erros
+    iluminacao-reflexo-e-camera.md
+                                queda de luz, bloom, feixe, reflexo
+                                em chão/espelho, câmera em movimento
   templates/
     especificacao-cena.json     modelo de especificação para preencher
     prompt-modelo-imagem.md     prompt estruturado p/ modelo de imagem
