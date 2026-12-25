@@ -193,6 +193,49 @@ class Geometria(Base):
                 self.assertLimpo()
 
 
+class ExcecoesDeclaradas(Base):
+    def test_pecas_do_mesmo_grupo_podem_se_tocar(self):
+        self.vizinho(dx=0)
+        for el in self.spec["elementos"]:
+            el["grupo"] = "parede de tijolos"
+        self.assertLimpo()
+
+    def test_grupos_diferentes_ainda_sao_comparados(self):
+        self.vizinho(dx=0)
+        for i, el in enumerate(self.spec["elementos"]):
+            el["grupo"] = f"grupo {i}"
+        self.assertAviso("tangencia")
+
+    def test_peca_de_grupo_contra_elemento_solto_ainda_e_comparada(self):
+        self.vizinho(dx=0)
+        self.el["grupo"] = "parede"
+        self.assertAviso("tangencia")
+
+    def test_sangria_declarada_nao_gera_aviso(self):
+        for caixa in ([-50, 462, 300, 493], [10, 462, 300, 493]):
+            with self.subTest(caixa=caixa):
+                self.el.update(caixa=caixa, ancora_chao=[100, 955], sangra=True)
+                self.assertLimpo()
+
+    def test_texto_sobreposto_declarado_nao_gera_aviso(self):
+        self.el.update(caixa=[200, 100, 300, 300], ancora_chao=[350, 400],
+                       sob_texto=True)
+        self.assertLimpo()
+
+    def test_uma_excecao_nao_libera_a_outra(self):
+        self.el.update(caixa=[200, 100, 300, 300], ancora_chao=[350, 400],
+                       sangra=True)
+        self.assertAviso("caixa de texto")
+
+    def test_excecao_mal_preenchida_e_recusada(self):
+        for campo, errado in (("sangra", "sim"), ("sob_texto", 1),
+                              ("suspenso", "true"), ("grupo", ""), ("grupo", 3)):
+            with self.subTest(campo=campo, errado=errado):
+                spec = copy.deepcopy(self.spec)
+                spec["elementos"][0][campo] = errado
+                self.assertErro(campo, spec)
+
+
 class ArquivosEReferencias(unittest.TestCase):
     def test_arquivo_inexistente_ou_json_invalido(self):
         with tempfile.TemporaryDirectory() as pasta:

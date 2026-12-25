@@ -10,8 +10,13 @@ fora do canvas, da margem ou dentro da caixa de texto, ancora longe da
 base, tangencia provavel, primitiva desconhecida.
 Codigo 2: arquivo ilegivel ou JSON invalido.
 
-Elemento que nao toca o chao (nuvem, passaro) declara "suspenso": true e
-dispensa ancora_chao. As caixas sao retangulos: tangencia aqui e indicio,
+Excecoes de proposito, declaradas no elemento:
+  "suspenso": true   nao toca o chao (nuvem, passaro); dispensa ancora_chao
+  "sangra": true     sai do canvas ou da margem (fundo, plano fechado)
+  "sob_texto": true  fica atras do texto reservado (corpo sob a legenda)
+  "grupo": "parede"  peca de um conjunto (tijolos); pecas do mesmo grupo
+                     podem se tocar
+As caixas sao retangulos: tangencia aqui e indicio,
 nao medida do contorno real.
 """
 import json
@@ -86,6 +91,11 @@ CAMADA = {"nome": TEXTO, "escala": POSITIVO,
           "veu_atmosferico": (entre(0, 1), "numero entre 0 e 1")}
 ELEMENTO = {"nome": TEXTO, "caixa": CAIXA, "ancora_chao": PONTO,
             "camada": TEXTO, "primitivas": LISTA, "materiais": LISTA}
+EXCECOES = {
+    **{campo: (lambda v: isinstance(v, bool), "true ou false")
+       for campo in ("suspenso", "sangra", "sob_texto")},
+    "grupo": TEXTO,
+}
 
 
 def conferir(objeto, regras, onde, erros):
@@ -124,20 +134,20 @@ def conferir_posicao(nome, el, canvas, caixa_texto, avisos):
     if not caixa:
         return
     x, y, w, h = caixa
-    if len(canvas) == len(CANVAS):
+    if len(canvas) == len(CANVAS) and not el.get("sangra"):
         largura, altura = canvas["largura"], canvas["altura"]
         # a margem e declarada sobre a largura; na vertical vale a mesma fracao
         mx = canvas["margem_segura"]
         my = mx * altura / largura
         if x < 0 or y < 0 or x + w > largura or y + h > altura:
             avisos.append(f"elemento '{nome}' sangra para fora do canvas "
-                          "(ok so se for fundo de proposito)")
+                          "(se for de proposito, declare \"sangra\": true)")
         elif x < mx or y < my or x + w > largura - mx or y + h > altura - my:
             avisos.append(f"elemento '{nome}' invade a margem segura "
                           f"({mx:g} px nas laterais, {my:g} px em cima e embaixo)")
-    if caixa_texto and vao(caixa, caixa_texto) < 0:
+    if caixa_texto and not el.get("sob_texto") and vao(caixa, caixa_texto) < 0:
         avisos.append(f"elemento '{nome}' entra na caixa de texto reservada "
-                      "(ok so se for fundo liso)")
+                      "(se for de proposito, declare \"sob_texto\": true)")
     ancora = el.get("ancora_chao")
     if ancora:
         if abs(ancora[1] - (y + h)) > h * 0.25:
@@ -183,8 +193,10 @@ def validar(spec):
     elementos = []
     for i, bruto in enumerate(conferir_lista(spec, "elementos", erros)):
         regras = dict(ELEMENTO)
-        if isinstance(bruto, dict) and bruto.get("suspenso") is True:
-            del regras["ancora_chao"]
+        if isinstance(bruto, dict):
+            regras.update({c: r for c, r in EXCECOES.items() if c in bruto})
+            if bruto.get("suspenso") is True:
+                del regras["ancora_chao"]
         el = conferir(bruto, regras, f"elementos[{i}]", erros)
         nome = el.get("nome", f"elementos[{i}]")
         if "camada" in el and el["camada"] not in camadas:
@@ -195,11 +207,13 @@ def validar(spec):
                               f"'{primitiva}' (use {', '.join(PRIMITIVAS)})")
         conferir_posicao(nome, el, canvas, caixa_texto, avisos)
         if "caixa" in el:
-            elementos.append((nome, el["caixa"]))
+            elementos.append((nome, el["caixa"], el.get("grupo")))
 
     # contornos que apenas se tocam leem ambiguo em qualquer camada
-    for i, (nome_a, a) in enumerate(elementos):
-        for nome_b, b in elementos[i + 1:]:
+    for i, (nome_a, a, grupo_a) in enumerate(elementos):
+        for nome_b, b, grupo_b in elementos[i + 1:]:
+            if grupo_a and grupo_a == grupo_b:
+                continue
             if -SOBREPOSICAO_MIN < vao(a, b) < AFASTAMENTO_MIN:
                 avisos.append(f"possivel tangencia entre '{nome_a}' e '{nome_b}': "
                               f"sobreponha >={SOBREPOSICAO_MIN}px ou "

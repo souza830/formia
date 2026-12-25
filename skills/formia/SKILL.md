@@ -47,8 +47,12 @@ específico; este arquivo é o núcleo operacional.
 Antes de gerar imagem ou código, preencha a especificação da cena
 (modelo em `templates/especificacao-cena.json`, validador em
 `scripts/validar_especificacao.py`). Campo vazio é decisão que você
-vai chutar errado, e o validador recusa. Elemento que não toca o chão
-(nuvem, pássaro) declara `"suspenso": true` e dispensa `ancora_chao`.
+vai chutar errado, e o validador recusa. Exceção de propósito se
+declara no elemento, nunca se presume: `"suspenso": true` (não toca o
+chão; dispensa `ancora_chao`), `"sangra": true` (sai do quadro ou da
+margem), `"sob_texto": true` (corpo ou fundo atrás do texto, nunca
+rosto nem ação) e `"grupo": "nome"` (peças repetidas, como tijolos, que
+podem se tocar entre si).
 Mostre a especificação ao usuário quando ele pedir precisão, relatório
 ou correção; em pedido rápido, declare-a em silêncio e desenhe
 obedecendo-a.
@@ -176,7 +180,8 @@ obedecendo-a.
   atravessando a cena para o olho — use com intenção ou quebre.
 - Espaço negativo é forma. Quem olha para a direita precisa de mais
   espaço à direita. Sobreposição em cascata cria profundidade.
-- Texto tem caixa reservada onde nenhum elemento da cena entra;
+- Texto tem caixa reservada onde nenhum elemento da cena entra, salvo
+  corpo ou fundo declarado com `"sob_texto": true`;
   margem-mestra única com ajuste ótico.
 
 ## Por tipo de saída

@@ -12,7 +12,9 @@
   errado, valor fora da faixa e intenção com o texto do modelo; confere
   caixa de texto, margens verticais, âncora horizontal, e tangência
   pelo canto e entre camadas. Especificações antes aceitas podem falhar.
-- Novo campo `"suspenso": true` para elemento que não toca o chão.
+- Exceções declaradas no elemento: `suspenso` (não toca o chão),
+  `sangra` (sai do quadro), `sob_texto` (atrás do texto) e `grupo`
+  (peças repetidas que podem se tocar entre si).
 - Exemplo de especificação preenchida, testes e GitHub Actions.
 
 ## 1.1.0 — 2026-12-25

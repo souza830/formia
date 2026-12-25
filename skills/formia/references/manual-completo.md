@@ -366,8 +366,12 @@ quatro, sem exceção silenciosa.
 
 Preencher este esquema — em JSON, YAML ou texto estruturado — **antes**
 de gerar qualquer imagem ou código de desenho. Campo vazio = decisão
-que a IA vai chutar errado. Elemento que não toca o chão (nuvem,
-pássaro) declara `"suspenso": true` e dispensa `ancora_chao`.
+que a IA vai chutar errado. Exceção de propósito se
+declara no elemento, nunca se presume: `"suspenso": true` (não toca o
+chão; dispensa `ancora_chao`), `"sangra": true` (sai do quadro ou da
+margem), `"sob_texto": true` (corpo ou fundo atrás do texto, nunca
+rosto nem ação) e `"grupo": "nome"` (peças repetidas, como tijolos, que
+podem se tocar entre si).
 
 ```json
 {

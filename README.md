@@ -64,8 +64,9 @@ python3 skills/formia/scripts/validar_especificacao.py \
 O validador recusa campo ausente, vazio, de tipo errado ou fora da
 faixa. Também avisa sobre elemento fora do canvas ou da margem, dentro
 da caixa de texto, âncora longe da base e tangência provável entre
-quaisquer elementos. O modelo em `skills/formia/templates/` é recusado
-até ser preenchido.
+elementos. Exceções de propósito se declaram com `suspenso`, `sangra`,
+`sob_texto` e `grupo` (detalhes na `SKILL.md`). O modelo em
+`skills/formia/templates/` é recusado até ser preenchido.
 
 ### Testes do validador
 
